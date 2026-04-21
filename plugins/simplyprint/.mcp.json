@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "simplyprint": {
+      "type": "http",
+      "url": "https://simplyprint.io/api/mcp"
+    }
+  }
+}

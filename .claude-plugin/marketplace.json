@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-marketplace.json",
+  "name": "simplyprint",
+  "owner": {
+    "name": "SimplyPrint",
+    "email": "support@simplyprint.io"
+  },
+  "metadata": {
+    "description": "Official SimplyPrint plugin for Claude Code: control your 3D printer farm, queue, files, and filament directly from Claude.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "simplyprint",
+      "source": "./plugins/simplyprint",
+      "description": "Manage your SimplyPrint 3D printer farm from Claude Code: monitor printers, control print jobs, manage the print queue, and run common farm workflows.",
+      "category": "automation",
+      "tags": ["3d-printing", "print-farm", "iot", "manufacturing", "simplyprint"],
+      "homepage": "https://simplyprint.io",
+      "repository": "https://github.com/simplyprint/simplyprint-simplyprint-claude-plugin",
+      "license": "MIT",
+      "author": {
+        "name": "SimplyPrint",
+        "email": "support@simplyprint.io"
+      }
+    }
+  ]
+}
