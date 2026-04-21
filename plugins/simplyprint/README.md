@@ -18,7 +18,7 @@ The plugin bundles the SimplyPrint MCP server (so tools like `list_printers`, `p
 ## Installation
 
 ```
-/plugin marketplace add simplyprint/simplyprint-simplyprint-claude-plugin
+/plugin marketplace add simplyprint/simplyprint-claude-plugin
 /plugin install simplyprint@simplyprint
 ```
 

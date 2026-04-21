@@ -17,7 +17,7 @@
       "category": "automation",
       "tags": ["3d-printing", "print-farm", "iot", "manufacturing", "simplyprint"],
       "homepage": "https://simplyprint.io",
-      "repository": "https://github.com/simplyprint/simplyprint-simplyprint-claude-plugin",
+      "repository": "https://github.com/simplyprint/simplyprint-claude-plugin",
       "license": "MIT",
       "author": {
         "name": "SimplyPrint",

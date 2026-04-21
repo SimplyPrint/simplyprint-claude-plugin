@@ -5,7 +5,7 @@ Official Claude Code marketplace from [SimplyPrint](https://simplyprint.io). Hos
 ## Install
 
 ```
-/plugin marketplace add simplyprint/simplyprint-simplyprint-claude-plugin
+/plugin marketplace add simplyprint/simplyprint-claude-plugin
 /plugin install simplyprint@simplyprint
 ```
 
@@ -17,7 +17,7 @@ Official Claude Code marketplace from [SimplyPrint](https://simplyprint.io). Hos
 
 ## Hosting it yourself
 
-This whole repo is the marketplace. Anyone can add it with `/plugin marketplace add simplyprint/simplyprint-simplyprint-claude-plugin`. To run a fork, just point users at your repo instead.
+This whole repo is the marketplace. Anyone can add it with `/plugin marketplace add simplyprint/simplyprint-claude-plugin`. To run a fork, just point users at your repo instead.
 
 See [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) for the catalog and [Claude Code marketplace docs](https://code.claude.com/docs/en/plugin-marketplaces) for how this all works.
 

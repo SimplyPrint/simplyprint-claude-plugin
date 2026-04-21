@@ -8,7 +8,7 @@
     "url": "https://simplyprint.io"
   },
   "homepage": "https://simplyprint.io",
-  "repository": "https://github.com/simplyprint/simplyprint-simplyprint-claude-plugin",
+  "repository": "https://github.com/simplyprint/simplyprint-claude-plugin",
   "license": "MIT",
   "keywords": ["3d-printing", "print-farm", "iot", "manufacturing", "simplyprint", "octoprint", "klipper"]
 }
