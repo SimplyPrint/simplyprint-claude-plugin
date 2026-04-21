@@ -55,7 +55,7 @@ If you want SimplyPrint working in another AI tool, just point its MCP client at
 ## Support
 
 - Issues with the plugin: [github.com/simplyprint/simplyprint-claude-plugin/issues](https://github.com/simplyprint/simplyprint-claude-plugin/issues)
-- Issues with SimplyPrint itself: [help.simplyprint.io](https://help.simplyprint.io) or `support@simplyprint.io`
+- Issues with SimplyPrint itself: [help.simplyprint.io](https://help.simplyprint.io) or `contact@simplyprint.io`
 
 ## License
 

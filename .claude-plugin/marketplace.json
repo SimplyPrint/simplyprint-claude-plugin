@@ -3,7 +3,7 @@
   "name": "simplyprint",
   "owner": {
     "name": "SimplyPrint",
-    "email": "support@simplyprint.io"
+    "email": "contact@simplyprint.io"
   },
   "metadata": {
     "description": "Official SimplyPrint plugin for Claude Code: control your 3D printer farm, queue, files, and filament directly from Claude.",
@@ -21,7 +21,7 @@
       "license": "MIT",
       "author": {
         "name": "SimplyPrint",
-        "email": "support@simplyprint.io"
+        "email": "contact@simplyprint.io"
       }
     }
   ]
