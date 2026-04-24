@@ -13,7 +13,34 @@ This plugin connects Claude Code to your SimplyPrint account via the [SimplyPrin
 - "Cancel the print on Prusa-2 and home it"
 - "List the last 10 jobs that failed"
 
-The plugin bundles the SimplyPrint MCP server (so tools like `list_printers`, `pause_print`, `home_printer`, `send_gcode` etc. become available) plus a few starter skills for common workflows (`/simplyprint:farm-status`, `/simplyprint:queue-print`, `/simplyprint:pause-all`, `/simplyprint:printer-detail`).
+The plugin bundles the SimplyPrint MCP server (so tools like `list_printers`, `pause_print`, `home_printer`, `send_gcode` etc. become available) plus starter skills for common workflows:
+
+- `/simplyprint:farm-status` — status report of every printer
+- `/simplyprint:printer-detail` — full detail for a single printer
+- `/simplyprint:pause-all` — pause every active print at once
+- `/simplyprint:queue-print` — add a file (local or remote) to the queue
+- `/simplyprint:upload-file` — upload a local file to your SimplyPrint account
+- `/simplyprint:start-print` — upload (if needed) and immediately start a print
+
+## Upload files from your machine
+
+The MCP server cannot read files off your local disk, so `upload-file`, `start-print`, and the local-path branch of `queue-print` use small shell helpers that ship with the plugin. To use them, set two environment variables once:
+
+```bash
+export SIMPLYPRINT_API_KEY="abcdef12-3456-7890-abcd-ef1234567890"
+export SIMPLYPRINT_COMPANY_ID="12345"
+```
+
+On Windows PowerShell 7+:
+
+```powershell
+[Environment]::SetEnvironmentVariable('SIMPLYPRINT_API_KEY', 'abcdef12-3456-7890-abcd-ef1234567890', 'User')
+[Environment]::SetEnvironmentVariable('SIMPLYPRINT_COMPANY_ID', '12345', 'User')
+```
+
+Generate an API key under **Account settings > API keys** at [simplyprint.io/panel](https://simplyprint.io/panel). See [`docs/env-vars.md`](./docs/env-vars.md), [`docs/helper-scripts.md`](./docs/helper-scripts.md), and [`docs/troubleshooting.md`](./docs/troubleshooting.md) for more.
+
+Everything else (listing printers, pausing, inspecting jobs, moving files, etc.) runs through the MCP server and uses OAuth, not the API key.
 
 ## Installation
 
