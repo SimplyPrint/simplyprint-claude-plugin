@@ -49,9 +49,9 @@ Steps:
 
 4. Start with the `create_print_job` tool: `printer_id` (comma-separated for several) and exactly one of `file_id` (the uploaded hash), `queue_file` (queue item id) or `filesystem` (user-file UID), plus `custom_fields` if given.
 
-   Use this tool, not `scripts/print.sh` or `print.ps1`: SimplyPrint checks the bed for you only when a print is started through the tool.
+   Use this tool, not `scripts/print.sh` or `print.ps1`: only starts through the tool are held back on a bed that is not marked as cleared. That catches mistakes. It can't see the bed, and it relies on you to ask.
 
-5. If the answer has `held_back`, those printers did not start because their bed is not marked as cleared. Name them, and ask the user to look. Only when the user says a bed is clear, call the tool again for that printer with its id in `confirmed_clear_printer_ids`.
+5. If the answer has `held_back`, those printers did not start because their bed is not marked as cleared. Name them, and ask the user to look. Only when the user says a bed is clear, call the tool again for that printer with `confirmed_clear_beds: [{"printer_id": <id>, "job_id": <job_id from held_back>}]`. That is about this one print: ask again next time.
 
 6. For each id in `jobIds`, call `get_print_job` to confirm the job started, and report printer name, job id and `https://simplyprint.io/panel/printers`.
 
