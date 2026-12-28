@@ -25,7 +25,7 @@ Uploads a local file to `files.simplyprint.io` and prints the API file id.
 
 ```bash
 ${CLAUDE_PLUGIN_ROOT}/scripts/upload.sh \
-  --file ./widget.stl \
+  --file ./widget.gcode \
   [--company-id 12345] \
   [--api-key <your-api-key>] \
   [--base-url https://files.simplyprint.io]
@@ -35,7 +35,7 @@ ${CLAUDE_PLUGIN_ROOT}/scripts/upload.sh \
 
 ```powershell
 & "$env:CLAUDE_PLUGIN_ROOT/scripts/upload.ps1" `
-  -File .\widget.stl `
+  -File .\widget.gcode `
   [-CompanyId 12345] `
   [-ApiKey <your-api-key>] `
   [-BaseUrl https://files.simplyprint.io]
@@ -50,7 +50,9 @@ The returned hex hash can be passed to:
 
 ## print.sh / print.ps1
 
-Uploads (optional) and starts a print on one or more printers in a single call.
+Uploads (optional) and starts a print on one or more printers in a single call. The file must be sliced: G-code, or a 3MF with G-code in it.
+
+For your own scripts. It uses the public API, which does not check whether the bed is clear, so the skills start prints with the `create_print_job` tool instead.
 
 **Stdout contract**: one `JOB_ID=<n>` line per printer. Non-zero exit on failure.
 
@@ -59,7 +61,7 @@ Uploads (optional) and starts a print on one or more printers in a single call.
 ```bash
 # From a local file: uploads via files.simplyprint.io, then starts.
 ${CLAUDE_PLUGIN_ROOT}/scripts/print.sh \
-  --file ./widget.stl \
+  --file ./widget.gcode \
   --printer-id 7,12 \
   [--custom-fields '[{"customFieldId":"uuid","value":{"string":"PETG"}}]']
 
@@ -83,7 +85,7 @@ ${CLAUDE_PLUGIN_ROOT}/scripts/print.sh \
 
 ```powershell
 & "$env:CLAUDE_PLUGIN_ROOT/scripts/print.ps1" `
-  -File .\widget.stl `
+  -File .\widget.gcode `
   -PrinterId '7,12' `
   -CustomFields '[{"customFieldId":"uuid","value":{"string":"PETG"}}]'
 ```

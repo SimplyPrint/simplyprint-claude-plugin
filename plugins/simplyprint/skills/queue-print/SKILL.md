@@ -32,6 +32,8 @@ Steps:
 
 6. **Confirm back**: file name, queue group, queue item id (from `created_id` in the response), queue position. Include a panel URL (`https://simplyprint.io/panel/queue`).
 
-If the user wants to print immediately rather than queue, use `start-print` instead. If the user already has a queue item id and just wants to start it on a printer, pass `--queue-item-id` to `print.sh` / `-QueueItemId` to `print.ps1`.
+If the user wants to print immediately rather than queue, use `start-print` instead. If the user already has a queue item id and just wants to start it on a printer, use `start-print` with that id.
+
+A model (STL, STEP, OBJ, unsliced 3MF) can wait in the queue, but no printer can start it until someone slices it. Say so when you queue one.
 
 Never start a print on a printer that's reporting an error or offline state — surface the error to the user instead.

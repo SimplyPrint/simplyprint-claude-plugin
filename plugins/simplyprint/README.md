@@ -8,7 +8,7 @@ This plugin connects Claude Code to your SimplyPrint account via the [SimplyPrin
 
 - "What's printing right now?"
 - "Pause all my printers — I need to swap filament"
-- "Queue this STL on printer Voron-3"
+- "Queue bracket.gcode on printer Voron-3"
 - "Show me what's wrong with printer Bambu-7"
 - "Cancel the print on Prusa-2 and home it"
 - "List the last 10 jobs that failed"
@@ -20,7 +20,7 @@ The plugin bundles the SimplyPrint MCP server (so tools like `list_printers`, `p
 - `/simplyprint:pause-all` — pause every active print at once
 - `/simplyprint:queue-print` — add a file (local or remote) to the queue
 - `/simplyprint:upload-file` — upload a local file to your SimplyPrint account
-- `/simplyprint:start-print` — upload (if needed) and immediately start a print
+- `/simplyprint:start-print` — upload (if needed) a sliced file and start it right away
 
 ## Upload files from your machine
 
@@ -66,7 +66,7 @@ You can grant a subset; the plugin still works with whatever scopes you approve.
 
 ## Privacy
 
-The plugin makes outbound HTTPS calls to `simplyprint.io/api/mcp` only. No data is sent anywhere else. See the [SimplyPrint privacy policy](https://simplyprint.io/privacy) for details on what SimplyPrint stores.
+The plugin talks to SimplyPrint only: `simplyprint.io/api/mcp`, and `files.simplyprint.io` and `api.simplyprint.io` when a helper script uploads or prints a local file. No data is sent anywhere else. See the [SimplyPrint privacy policy](https://simplyprint.io/legal/privacy) for details on what SimplyPrint stores.
 
 ## Other AI platforms
 
