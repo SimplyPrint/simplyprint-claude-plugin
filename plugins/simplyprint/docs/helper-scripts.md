@@ -52,7 +52,7 @@ The returned hex hash can be passed to:
 
 Uploads (optional) and starts a print on one or more printers in a single call. The file must be sliced: G-code, or a 3MF with G-code in it.
 
-For your own scripts. It uses the public API, which does not check whether the bed is clear, so the skills start prints with the `create_print_job` tool instead.
+For your own scripts. It does not check whether the bed is clear, so make sure of that first. The skills start prints with the `create_print_job` tool instead.
 
 **Stdout contract**: one `JOB_ID=<n>` line per printer. Non-zero exit on failure.
 

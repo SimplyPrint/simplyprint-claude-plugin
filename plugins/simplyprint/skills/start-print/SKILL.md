@@ -28,7 +28,9 @@ If the file is a model, stop. Say that it must be sliced first, in the SimplyPri
 
 ## Never print onto a full bed
 
-An idle printer can still hold its last print. Look at `awaitingBedClear` in `list_printers`, or the `awaiting_bed_clear` bucket of `get_farm_overview`. If the bed is not clear, ask the user to look at it. Never assume.
+An idle printer can still hold its last print, and starting another one there can damage the printer. Call `get_farm_overview` and look for the printer under `awaiting_bed_clear`. If it is there, ask the user to look at the bed, and start only when they say it is clear. Never assume, and don't count on SimplyPrint to stop you.
+
+The list goes by what is marked in SimplyPrint. It can't see the bed.
 
 Steps:
 
@@ -41,7 +43,7 @@ Steps:
    - **Target printer(s)** by name or id. Resolve names via `list_printers`.
    - **Optional custom fields** (`with <k>=<v>, ...`). Resolve names with `list_custom_fields_for` (category `print`, subcategory `print_job`, lowercase). Build the backend array: `[{"customFieldId":"<uuid>","value":{"string":"PETG"}}]`.
 
-2. Refuse up-front on printers that are offline, paused, or reporting an error. Show the error and ask what to do. Ask about every bed that is not clear.
+2. Refuse up-front on printers that are offline, paused, or reporting an error. Show the error and ask what to do. Then call `get_farm_overview` and ask about every chosen printer under `awaiting_bed_clear`.
 
 3. If the source is a local path, upload it with the helper and read `FILE_ID=<hex-hash>` from stdout:
    - macOS, Linux, Git Bash: `${CLAUDE_PLUGIN_ROOT}/scripts/upload.sh --file /path/to/bracket.gcode`
@@ -49,9 +51,9 @@ Steps:
 
 4. Start with the `create_print_job` tool: `printer_id` (comma-separated for several) and exactly one of `file_id` (the uploaded hash), `queue_file` (queue item id) or `filesystem` (user-file UID), plus `custom_fields` if given.
 
-   Use this tool, not `scripts/print.sh` or `print.ps1`: only starts through the tool are held back on a bed that is not marked as cleared. That catches mistakes. It can't see the bed, and it relies on you to ask.
+   Use this tool, not `scripts/print.sh` or `print.ps1`. Those are for the user's own scripts.
 
-5. If the answer has `held_back`, those printers did not start because their bed is not marked as cleared. Name them, and ask the user to look. Only when the user says a bed is clear, call the tool again for that printer with `confirmed_clear_beds: [{"printer_id": <id>, "job_id": <job_id from held_back>}]`. That is about this one print: ask again next time.
+5. If the answer says a printer did not start, name it and give the reason. If the reason is the bed, ask the user to look at it before you try again.
 
 6. For each id in `jobIds`, call `get_print_job` to confirm the job started, and report printer name, job id and `https://simplyprint.io/panel/printers`.
 
