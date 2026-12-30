@@ -2,6 +2,15 @@
 
 All notable changes to the SimplyPrint plugin for Claude Code.
 
+## 1.1.1
+
+Fixed:
+
+- `start-print` no longer offers to print an STL or another unsliced model. It says the file must be sliced first.
+- `start-print` looks for beds that still hold a finished print, and asks the user before starting there. It starts prints with the `create_print_job` tool instead of the API helper.
+- `farm-status` lists printers with a finished print on the bed apart from the ones that are ready.
+- The privacy policy link, and which SimplyPrint addresses the plugin talks to.
+
 ## 1.1.0
 
 Added:

@@ -1,6 +1,6 @@
 {
   "name": "simplyprint",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Manage your SimplyPrint 3D printer farm from Claude Code: monitor printers, control print jobs, manage the print queue, and run common farm workflows.",
   "author": {
     "name": "SimplyPrint",

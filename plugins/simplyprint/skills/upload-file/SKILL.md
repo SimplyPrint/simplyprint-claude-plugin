@@ -21,7 +21,7 @@ Steps:
 3. Run the helper with `--file <path>` (or `-File` on PowerShell).
 4. Parse the single stdout line `FILE_ID=<hex-hash>`. Everything on stderr is human-readable context, not structured output.
 5. Confirm back: file name, file id (hex hash).
-6. Ask the user what they want to do next — queue it (`queue-print` with `--file-id`), start it on a printer (`start-print` with `--file-id`), or just keep the id for later.
+6. Ask the user what they want to do next — queue it (`queue-print`), start it on a printer (`start-print`), or just keep the id for later. Offer to start it only if it is a sliced file (G-code, or a 3MF with G-code in it). An STL, STEP, OBJ or unsliced 3MF has to be sliced first.
 
 If the helper exits non-zero, show the stderr text to the user verbatim. Common causes: missing env vars, wrong company id, revoked API key, file too large (>100 MB per part — the helper currently uploads single-part only), account not on Print Farm plan.
 

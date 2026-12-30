@@ -14,7 +14,7 @@
     All human-readable output and errors go to stderr.
 
 .EXAMPLE
-    ./print.ps1 -File C:\parts\widget.stl -PrinterId "7,12"
+    ./print.ps1 -File C:\parts\widget.gcode -PrinterId "7,12"
 #>
 
 [CmdletBinding(DefaultParameterSetName = 'Upload')]
